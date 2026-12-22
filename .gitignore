@@ -1,0 +1,37 @@
+node_modules/
+build/
+.cache/
+
+# Keep the local production notes, original recordings and artwork off GitHub.
+/README.md
+/docs/
+/references/
+/output/
+/tmp/
+/scripts/model/
+/src/music.js
+.env
+.env.*
+
+# Only the assets needed by the browser build belong in the public repository.
+/assets/*
+!/assets/artist-signature.webp
+!/assets/club.webp
+!/assets/giovanni-splash.webp
+!/assets/venues/
+/assets/venues/*
+!/assets/venues/*.webp
+!/assets/models/
+/assets/models/*
+!/assets/models/gestures.json
+!/assets/models/singer-face.webp
+!/assets/models/singer-game.glb
+!/assets/audio/
+/assets/audio/*
+!/assets/audio/game/
+/assets/audio/game/*
+!/assets/audio/game/vie-en-rose.m4a
+!/assets/audio/game/gigi.m4a
+!/assets/audio/game/salma.m4a
+!/assets/audio/game/lambeth-walk.m4a
+!/assets/audio/game/danser.m4a

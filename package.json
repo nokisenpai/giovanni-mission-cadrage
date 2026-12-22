@@ -1,0 +1,19 @@
+{
+  "name": "giovanni-mission-cadrage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "build:pages": "npm run build && node scripts/build-pages.js",
+    "preview": "node scripts/preview.js",
+    "build:references": "node scripts/build-references.js",
+    "prepare:audio": "node scripts/prepare-audio.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "three": "0.176.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1"
+  }
+}

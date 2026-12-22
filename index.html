@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#160c17">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Giovanni">
+  <title>Giovanni, mission cadrage</title>
+  <style>html { background: #100611; color-scheme: dark; }</style>
+  <link rel="icon" href="data:,">
+  <link id="cover" rel="preload" href="assets/club.webp" as="image" fetchpriority="low">
+  <link rel="stylesheet" href="styles/menu.css">
+  <link rel="stylesheet" href="styles/viewfinder.css">
+  <script>if (location.protocol === 'file:') location.replace('build/giovanni.html')</script>
+  <script defer src="build/game.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14.5v2"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="move" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3m4 10 3 3 3-3m4-10 3 3-3 3"/></symbol>
+    <symbol id="pan" viewBox="0 0 24 24"><path d="M2 12h20M7 7l-5 5 5 5m10-10 5 5-5 5"/></symbol>
+    <symbol id="focus" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="4"/></symbol>
+  </svg>
+
+  <canvas id="scene" aria-label="Salle de spectacle en 3D"></canvas>
+  <section id="splash" aria-labelledby="game-title">
+    <img id="poster" alt="" fetchpriority="high">
+    <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="brand">
+      <svg class="emblem" viewBox="0 0 226 64" aria-hidden="true">
+        <path d="M1 32h74m76 0h74M24 26h46m86 0h46M38 38h32m86 0h32"/>
+        <path d="M76 22V10h14m46 0h14v12M76 42v12h14m46 0h14V42"/>
+        <circle cx="113" cy="32" r="25"/><circle cx="113" cy="32" r="20"/>
+        <path id="blade" d="M94.3 25h22.7"/>
+        <use href="#blade" transform="rotate(60 113 32)"/><use href="#blade" transform="rotate(120 113 32)"/>
+        <use href="#blade" transform="rotate(180 113 32)"/><use href="#blade" transform="rotate(240 113 32)"/>
+        <use href="#blade" transform="rotate(300 113 32)"/>
+      </svg>
+      <h1 id="game-title">Giovanni<span>Mission cadrage</span></h1>
+    </div>
+    <button id="continue"><span>Clique pour continuer</span></button>
+  </section>
+
+  <main id="home" hidden>
+    <div id="scenery" aria-hidden="true"></div>
+    <div class="program">
+      <h2 id="song-heading">Choisis ta prestation</h2>
+      <div id="song" role="radiogroup" aria-labelledby="song-heading"></div>
+      <button class="primary" id="start" disabled>
+        <svg class="play" aria-hidden="true"><use href="#play"/></svg>
+        <svg class="lock" aria-hidden="true"><use href="#lock"/></svg>
+        <span>Chargement…</span>
+      </button>
+    </div>
+    <div class="caption" aria-live="polite" aria-atomic="true">
+      <div id="location"></div>
+      <small id="best"></small>
+    </div>
+    <button class="round" id="help" aria-label="Comment jouer" title="Comment jouer">?</button>
+    <p id="error" hidden>La salle 3D n’a pas pu démarrer. Vérifie que WebGL 2 est disponible dans ton navigateur.</p>
+  </main>
+
+  <section id="slate" aria-labelledby="title" hidden>
+    <div class="bill">
+      <img id="signature" alt="Signature de l’artiste" width="896" height="470">
+      <div id="steps" aria-hidden="true"></div>
+      <div id="number"></div>
+      <h2 id="title"></h2>
+      <div id="venue"></div>
+      <button class="primary" id="film"><svg><use href="#play"/></svg>Filmer</button>
+      <button class="link" id="cancel">Retour à l’accueil</button>
+    </div>
+  </section>
+
+  <div id="finder" data-state="good" hidden>
+    <div id="touch"></div>
+    <div id="record"><i></i>REC <time>00:00</time></div>
+    <div id="progress"><div></div></div>
+    <button id="pause" class="round" aria-label="Pause"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg></button>
+    <div id="target" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div id="notice" role="status"><svg viewBox="0 0 24 24"><path id="icon"/></svg><span></span></div>
+    <div id="arrow" hidden><svg viewBox="0 0 32 32"><path d="M4 5l11 11L4 27M17 5l11 11-11 11"/></svg></div>
+    <div id="gauge" aria-label="Hauteur de la chanteuse dans l’image">
+      <div class="range"></div><span class="max">70 %</span><span class="min">50 %</span>
+      <div class="needle"></div><strong></strong>
+    </div>
+    <div id="stick" hidden><i></i></div>
+    <div class="lesson left"><svg><use href="#move"/></svg><span class="touch-tip">Déplace-toi</span><span class="pc-tip">ZQSD pour bouger</span></div>
+    <div class="lesson right"><svg><use href="#pan"/></svg>Fais glisser pour viser</div>
+  </div>
+
+  <section class="panel" id="guide" hidden>
+    <div class="sheet">
+      <h2>Mission cadrage</h2>
+      <div class="instructions">
+        <svg><use href="#move"/></svg><p><b>Variété des angles · 30 points</b><span class="touch-tip">Déplace-toi avec le pouce gauche.</span><span class="pc-tip">Déplace-toi avec ZQSD.</span> Toutes les 10 secondes, change d’angle et recadre la chanteuse.</p>
+        <svg><use href="#pan"/></svg><p><b>Visibilité · 20 points</b><span class="touch-tip">Glisse le pouce droit pour viser.</span><span class="pc-tip">Maintiens le clic gauche et glisse pour viser.</span> Si tu la perds, tu as 2 secondes pour la retrouver.</p>
+        <svg><use href="#focus"/></svg><p><b>Cadrage · 50 points</b>Garde la chanteuse au centre. Avance ou recule pour qu’elle occupe 50 à 70 % de la hauteur.</p>
+      </div>
+      <button class="primary" id="close">Compris</button>
+    </div>
+  </section>
+  <div id="buffering" hidden>
+    <span role="status">Chargement de la musique…</span>
+    <button class="link" id="cancel-loading">Retour à l’accueil</button>
+  </div>
+  <section class="panel" id="break" hidden>
+    <div class="sheet">
+      <h2>Pause</h2>
+      <p id="audio-error" role="alert" hidden>La musique n’a pas pu démarrer. Réessaie ou coupe le son pour jouer sans musique.</p>
+      <button class="primary" id="resume"><svg><use href="#play"/></svg><span id="resume-label">Reprendre</span></button>
+      <button class="link" id="tips">Comment jouer</button>
+      <button class="link" id="quit">Retour à l’accueil</button>
+    </div>
+  </section>
+  <section class="panel" id="results" hidden>
+    <div class="sheet">
+      <h2 id="ending">Fin de la prestation</h2>
+      <strong id="score"></strong>
+      <p id="review"></p>
+      <div class="stats">
+        <div>Visibilité<b id="visibility"></b></div><div>Cadrage<b id="framing"></b></div><div>Variété<b id="variety"></b></div>
+      </div>
+      <button class="primary" id="next">Prestation suivante <svg><use href="#play"/></svg></button>
+      <div class="choices">
+        <button class="link" id="replay">Rejouer</button>
+        <button class="link" id="back">Retour à l’accueil</button>
+      </div>
+    </div>
+  </section>
+  <button id="audio" aria-label="Couper la musique" class="round" hidden><svg><use href="#sound"/></svg></button>
+  <aside id="rotate">
+    <svg viewBox="0 0 60 60"><rect x="11" y="23" width="38" height="22" rx="4"/><path d="M43 32v4M16 16A21 21 0 0 1 46 14l3 4m-9-1 9 1 1-9"/></svg>
+    <h2>Tourne ton téléphone</h2>
+    <p>La partie se joue en mode paysage.</p>
+  </aside>
+</body>
+</html>

@@ -1,0 +1,85 @@
+#finder {
+  --hint: #ffce69;
+  --safe: #71ffd3;
+  color: white; font-variant-numeric: tabular-nums; font-weight: 650;
+  background: radial-gradient(ellipse at center, transparent 43%, #0b031753),
+    linear-gradient(#09061673, transparent 26%, transparent 73%, #0906167a);
+}
+#finder[data-state=good] { --hint: var(--safe); }
+#finder[data-state=lost], #finder[data-state=blocked] { --hint: #ff817d; }
+#finder > * { position: absolute; pointer-events: none; }
+#finder #touch, #finder button { pointer-events: auto; }
+#record, #notice {
+  display: flex; align-items: center; justify-content: center; background: #100917d9;
+  gap: .55em; border-radius: 100px; padding: 0 .92em;
+}
+#record, #notice { top: max(12px, 5vh, env(safe-area-inset-top)); height: max(30px, 8vh); }
+#record { left: var(--left); font-size: .9em; letter-spacing: .06em; }
+#record i { width: .77em; height: .77em; border-radius: 50%; background: #ff484e; animation: blink 1.65s infinite; }
+@keyframes blink { 65% { opacity: .48; } }
+#record time { font-weight: 500; }
+#progress { top: 0; width: 100%; height: 3px; background: #fff2; }
+#progress div { height: 100%; background: var(--gold); transform-origin: left center; }
+#notice {
+  overflow: hidden; color: var(--hint); left: 50%; transform: translateX(-50%);
+  white-space: nowrap; font-size: min(2.5vw, 1em);
+}
+#notice:after {
+  content: ''; position: absolute; background: currentColor; width: 100%; bottom: 0; height: 2px;
+  transform-origin: left center; transform: scaleX(var(--loss, 0));
+}
+#notice svg { width: 1.22em; height: 1.22em; stroke-width: 2.4; }
+#target {
+  height: 60%; width: 36vh; top: 20%; left: 50%; transform: translateX(-50%);
+  color: var(--hint); filter: drop-shadow(0 1px 2px #0e0014);
+}
+#target i { position: absolute; width: 15%; height: 9%; border: 0 solid; border-top-width: 2px; border-left-width: 2px; border-radius: 5px 0 0; }
+#target i:nth-child(2) { right: 0; transform: rotate(90deg); }
+#target i:nth-child(3) { right: 0; bottom: 0; transform: rotate(180deg); }
+#target i:nth-child(4) { bottom: 0; transform: rotate(270deg); }
+#arrow {
+  top: 50%; color: var(--hint); transform: translateY(-50%);
+  width: 12vh; height: 12vh; display: grid; place-items: center; border-radius: 50%;
+  background: #0e0417c9; box-shadow: 0 0 0 1px currentColor; left: max(7vw, var(--left));
+}
+#arrow.right { left: auto; right: max(14vw, calc(var(--right) + 60px)); }
+#arrow svg { width: 62%; height: 62%; stroke-width: 4; }
+#arrow:not(.right) svg { transform: rotate(180deg); }
+#finder[data-state=lost] #arrow { animation: pulse 1s infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 6px #ff817d55; } }
+#gauge {
+  top: 25%; height: 44%; right: calc(var(--right) + 9px); width: 8px; border-radius: 9px;
+  background: #0a0317bd; color: white; box-shadow: 0 0 0 1px #fff4; font-size: max(11px, .82em);
+}
+#gauge > * { position: absolute; }
+.range { width: 100%; background: var(--safe); bottom: 50%; height: 20%; }
+#gauge span { transform: translateY(50%); right: 16px; white-space: nowrap; text-shadow: 0 1px 3px #000, 0 0 5px #000; }
+.max { bottom: 70%; }
+.min { bottom: 50%; }
+.needle {
+  width: 19px; height: 4px; background: white; box-shadow: 0 0 0 1px #18091c;
+  border-radius: 3px; left: -5.5px; transform: translateY(50%);
+}
+#gauge strong {
+  padding: .25em .62em; top: calc(100% + 9px); right: -14px; white-space: nowrap;
+  border-radius: 1em; background: #0e0417da; color: var(--hint); font-size: 1.15em;
+}
+#stick {
+  border-radius: 50%; width: 96px; height: 96px; background: #16091c5e;
+  border: 2px solid #fffc; transform: translate(-50%, -50%); display: grid; place-items: center;
+}
+#stick i { border-radius: 50%; width: 42px; height: 42px; background: #fff5deb8; box-shadow: 0 2px 6px #0008; }
+.lesson {
+  display: flex; align-items: center; gap: .55em; bottom: calc(var(--bottom) + 11px);
+  font-size: min(.97em, 2.13vw); text-shadow: 0 1px 5px black;
+}
+.lesson svg { color: var(--gold); width: 1.8em; height: 1.8em; }
+.lesson.left { left: calc(var(--left) + 2vw); }
+.lesson.right { right: calc(var(--right) + 1vw); }
+#finder:not(.teaching) .lesson, #stick:not([hidden]) ~ .left { display: none; }
+@media (max-height: 340px) {
+  #notice, #record { top: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #finder * { animation: none !important; }
+}
